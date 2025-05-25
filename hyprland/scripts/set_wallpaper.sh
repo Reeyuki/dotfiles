@@ -29,8 +29,4 @@ SELECTED_IMAGE=${IMAGES[$INDEX]}
 
 echo "Selected image: $SELECTED_IMAGE"
 echo $INDEX >"$STATE_FILE"
-
-sed -i "s|^preload = .*|preload = $SELECTED_IMAGE|" "$HYPRPAPER_CONF"
-sed -i "s|^wallpaper = .*|wallpaper = , $SELECTED_IMAGE|" "$HYPRPAPER_CONF"
-
-hyprpaper -c "$HYPRPAPER_CONF"
+swww img "$SELECTED_IMAGE"
